@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الصفائح التكتونية وحركتها</title>
+<meta name="claude:search" content="مجسم تعليمي تفاعلي ثلاثي الأبعاد باللغة العربية يوضح حركة الصفائح التكتونية: التقاربية والتباعدية والانزلاقية. تدير الطالبة المجسم وتكبره وتشغل المحاكاة وتتحكم في سرعتها مع شرح متزامن. مقطع في الأرض يكشف القشرة والوشاح. Interactive 3D plate tectonics model with convergent, divergent and transform boundaries.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103a43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23103a43'/%3E%3Cpath d='M3 12h11l6 14h-6L10 17H3z' fill='%237d8791'/%3E%3Cpath d='M16 12l5-7 8 7v6H19z' fill='%23c08a55'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div><h1>الصفائح التكتونية وحركتها</h1></div>
+  <p class="by">إعداد المعلمة: وفاء العيد</p>
+  <nav class="tabs" aria-label="نوع الحركة">
+    <button type="button" id="tab-convergent" aria-pressed="true">تقاربية</button>
+    <button type="button" id="tab-divergent" aria-pressed="false">تباعدية</button>
+    <button type="button" id="tab-transform" aria-pressed="false">انزلاقية</button>
+  </nav>
+</header>
+<main id="stage" aria-label="مجسم ثلاثي الأبعاد قابل للتدوير والتكبير">
+  <div id="labels"></div>
+  <div class="cam">
+    <div class="z"><button type="button" id="in" aria-label="تكبير">+</button><button type="button" id="out" aria-label="تصغير">−</button></div>
+    <button type="button" id="v-home">المنظر الأساسي</button>
+    <button type="button" id="v-front">المقطع</button>
+    <button type="button" id="v-top">من الأعلى</button>
+  </div>
+  <p id="load">يجري تجهيز المجسم…</p>
+</main>
+<aside>
+  <section id="caption" aria-live="polite"><p id="stepNo"></p><h2 id="stepTitle"></h2><p id="stepText"></p></section>
+  <section id="def" hidden><h3 id="defT"></h3><p id="defP"></p><button type="button" id="defX" aria-label="إغلاق التعريف">×</button></section>
+  <dl id="facts"></dl>
+  <p class="note">المجسم توضيحي: الارتفاعات والسماكات مبالغ فيها، والزمن مختصر من ملايين السنين. اضغطي أي مسمى لقراءة تعريفه.</p>
+</aside>
+<footer>
+  <div id="steps" role="group" aria-label="خطوات المحاكاة"></div>
+  <input type="range" id="time" min="0" max="1000" value="0" aria-label="موضع المحاكاة">
+  <div class="row">
+    <button type="button" id="play" aria-label="تشغيل"><span id="playText">تشغيل</span></button>
+    <button type="button" id="again">إعادة</button>
+    <label class="spd">السرعة <input type="range" id="speed" min="0.25" max="2" step="0.25" value="1"><output id="speedOut" for="speed">١×</output></label>
+    <span class="sp"></span>
+    <button type="button" id="stops" aria-pressed="false">توقف بعد كل خطوة</button>
+    <button type="button" id="tags" aria-pressed="true">المسميات</button>
+    <button type="button" id="water" aria-pressed="true">ماء البحر</button>
+    <button type="button" id="full" aria-pressed="false"><span id="fullText">ملء الشاشة</span></button>
+  </div>
+</footer>
+<noscript>يحتاج المجسم إلى تفعيل JavaScript.</noscript>
+<script src="lib/three.min.js"></script>
+<script src="js/core/kit.js"></script>
+<script src="js/core/stage.js"></script>
+<script src="js/parts/convergent.js"></script>
+<script src="js/parts/divergent.js"></script>
+<script src="js/parts/transform.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
